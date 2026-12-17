@@ -2,7 +2,7 @@
 
 Turns a floor plan image into a furnished 3D house, in the browser, with ordinary algorithms: no AI model, no server.
 
-Open `dist/planlift.html`. Everything except the web font is inside that one file.
+**Use it at https://aaryanbindage.github.io/planlift/**, or open `dist/planlift.html` on your computer. Everything except the web font is inside that one file.
 
 ## How it works
 

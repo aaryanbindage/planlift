@@ -1,0 +1,42 @@
+:root{color-scheme:light dark;--bg:light-dark(#f7dc6f,#2c2612);--sheet:light-dark(#fff9df,#f3e6b4);--ink:light-dark(#1f1a0c,#f8ebbd);--line:light-dark(#1f1a0c,#8d7c46);--field:light-dark(#fff9df,#403818);--red:light-dark(#c42a17,#ff7a5c);--on:light-dark(#fff,#23160c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Familjen Grotesk","Avenir Next",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 20px}
+h1{font-size:32px;line-height:1.05;letter-spacing:-.03em;margin:0 14px 0 0;font-weight:700}
+button,.btn,select,input[type=number],input[type=text],input[type=search]{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:4px;min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+input[type=number],input[type=text],input[type=search]{cursor:text;width:100%}input[type=color]{width:100%;height:44px;padding:4px;background:var(--field);border:1.5px solid var(--line);border-radius:4px}select{padding-right:8px}
+button:hover,.btn:hover{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;pointer-events:none}
+.main{background:var(--red);border-color:var(--red);color:var(--on);font-weight:600}
+:focus-visible,#file:focus-visible+.pick{outline:3px solid var(--red);outline-offset:2px}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.pick{display:flex;align-items:center;gap:8px}
+.menu{position:relative;margin-left:auto}.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:50px;z-index:9;display:grid;width:230px;background:var(--field);border:1.5px solid var(--line);border-radius:4px;padding:4px}.menu div button{border:0;justify-content:flex-start}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr)}
+#stage{position:relative;min-height:0;display:flex;flex-direction:column}
+#view{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:grab}#view:active{cursor:grabbing}#view:focus-visible{outline-offset:-4px}
+.seg{position:absolute;left:20px;top:8px;display:flex}.seg button{border-radius:0;margin-left:-1.5px}.seg button:first-child{border-radius:4px 0 0 4px;margin:0}.seg button:last-child{border-radius:0 4px 4px 0}
+#hint{position:absolute;left:20px;top:60px;margin:0;font-size:15px;max-width:34ch}
+#pad{position:absolute;right:20px;bottom:92px;display:grid;grid-template-columns:repeat(3,48px);gap:4px;touch-action:none;user-select:none}#pad button{padding:0}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+#dock{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:10px 20px 14px}
+#dock label{display:flex;align-items:center;gap:8px;min-height:44px}#dock input[type=range]{width:74px}
+#sketch{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--bg)}#pad2{flex:1;min-height:0;width:100%;touch-action:none;cursor:crosshair;display:block}#padbar{display:flex;flex-direction:column;gap:6px;padding:10px 20px 14px}#padbar p{margin:0;font-size:15px}#padbar .row{align-items:end}#padbar strong{align-self:center;margin-right:8px}#padbar label{display:grid;gap:2px;width:118px;font-size:15px}
+.grid label.chk{display:flex}.lasso{position:fixed;z-index:20;border:2px dashed #c42a17;background:rgba(196,42,23,.12);pointer-events:none}.grid button{align-self:end}#studio summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+#studio{display:none;overflow-y:auto;padding:8px 20px 24px 4px;flex-direction:column;gap:10px}#studio>*{flex:none}
+.studio #plan,.studio #dock,.studio #views,.studio #hint,.studio #pad,.studio header>:not(h1){display:none}.studio #studio{display:flex}
+h2{font-size:26px;line-height:1.05;margin:0}h3{font-size:18px;margin:8px 0 0}#studio p,#mine p{margin:0;font-size:15px}#s-msg:empty,.warn:empty{display:none}.warn{color:var(--red);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.own{border-color:var(--red);border-width:2px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stackl,.describe{display:grid;gap:4px}.describe{flex:1 1 200px}.describe+button{align-self:end}.chk{display:flex;align-items:center;gap:8px;min-height:44px}
+.item{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.item strong{flex:1;overflow-wrap:anywhere}#mine{margin-top:8px}.wide{flex-basis:100%}#yours summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+input[type=range],input[type=checkbox]{accent-color:var(--red)}input[type=checkbox]{width:20px;height:20px}
+#plan{overflow-y:auto;padding:8px 20px 20px 4px;display:flex;flex-direction:column;gap:10px}
+#plan>*{flex:none}
+.row{display:flex;flex-wrap:wrap;gap:6px}.tools span{flex:1}.tools button{padding:8px 11px}
+#sheet{background:var(--sheet);box-shadow:0 2px 0 var(--line);line-height:0}#draw{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+#inspect{min-height:44px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#inspect p{margin:0}
+#tune summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.grid label{display:grid;gap:4px;align-content:start}.grid p{grid-column:1/-1;margin:0;font-size:15px}.grid select{width:100%}
+.two{display:grid;grid-template-columns:1fr 70px;gap:6px}
+@media(max-width:860px){#sketch{position:fixed;overflow-y:auto}#pad2{min-height:300px}html,body{height:auto}main{display:block}#view{height:56vh;min-height:340px;flex:none}#plan,#studio{padding:8px 16px 28px}header{padding:10px 16px}.seg,#hint{left:16px}#dock{padding-inline:16px}.menu{margin-left:0}h1{width:100%}}

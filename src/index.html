@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Planlift</title>
+<meta name="claude:search" content="Planlift turns a floor plan picture into a 3D house. A person opens a plan image or draws one, checks the walls, doors and rooms it traced, draws rooms of any outline, picks or describes each room, builds furniture in a polygon modeller or imports it, saves custom rooms as presets, then views the house in cutaway, from outside or by walking through it, and exports it. Yellow tracing-paper look. Also called a floor plan to 3D converter, room planner or house modeller.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>/*CSS*/</style></head><body>
+<header>
+  <h1>Planlift</h1>
+  <label class="btn main" for="file">Open a plan image</label><input id="file" type="file" accept="image/*,.json">
+  <label class="pick">Example <select id="sample"></select></label>
+  <button id="blank">Draw from scratch</button>
+  <details id="export" class="menu"><summary class="btn">Export</summary><div>
+    <button id="x-glb">3D model (GLB)</button><button id="x-stl">3D print, 1:100 (STL)</button><button id="x-png">Picture (PNG)</button><button id="x-json">Project file</button></div></details>
+  <claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share>
+</header>
+<main>
+  <section id="stage" aria-label="3D model">
+    <canvas id="view" tabindex="0" aria-label="3D house. Drag to turn, scroll to zoom."></canvas>
+    <div class="seg" id="views" role="group" aria-label="View"><button data-v="cutaway">Cutaway</button><button data-v="outside">Outside</button><button data-v="walk">Walk inside</button></div>
+    <div id="pad" hidden><button data-k="ArrowUp" aria-label="Forward">▲</button><button data-k="ArrowLeft" aria-label="Turn left">◀</button><button data-k="ArrowDown" aria-label="Back">▼</button><button data-k="ArrowRight" aria-label="Turn right">▶</button></div>
+    <p id="hint"></p>
+    <div id="sketch" hidden><canvas id="pad2" tabindex="0" aria-label="Outline drawing area"></canvas><div id="padbar"></div></div>
+    <div id="dock">
+      <label id="cutbox">Cut height <input id="cut" type="range" min="0.3" max="2.6" step="0.05"></label>
+      <label>Sun <input id="sun" type="range" min="0" max="1" step="0.01"></label>
+      <label>Roof <select id="roof"><option value="hip">Hip</option><option value="gable">Gable</option><option value="flat">Flat</option><option value="none">None</option></select></label>
+      <label>Pitch <input id="pitch" type="range" min="12" max="50" step="1"></label>
+      <label>Walls <select id="facade"><option value="brick">Brick</option><option value="siding">White siding</option><option value="timber">Timber</option><option value="plaster">Plaster</option></select></label>
+      <label class="chk"><input id="furnish" type="checkbox"> Furniture</label>
+    </div>
+  </section>
+  <section id="plan" aria-label="Floor plan">
+    <div class="row" id="floors"></div>
+    <div class="row tools" id="tools" role="group" aria-label="Plan tools">
+      <button data-t="select">Select</button><button data-t="room">Room shape</button><button data-t="wall">Wall</button><button data-t="door">Door</button><button data-t="window">Window</button><button data-t="erase">Erase</button>
+      <span></span><button id="undo">Undo</button><button id="redo">Redo</button>
+    </div>
+    <div id="sheet"><canvas id="draw" aria-label="Traced plan"></canvas></div>
+    <div id="inspect" aria-live="polite"></div>
+    <details id="yours" open><summary>Your room presets</summary><div class="row"><button id="newroom">Make a custom room</button><button id="modeller">3D modeller</button><button id="x-lib">Export presets</button></div><div id="mine"></div></details>
+    <details id="tune"><summary>Scale and tracing</summary><div class="grid">
+      <label>Building width <span class="two"><input id="width" type="number" min="1" step="0.1" inputmode="decimal"><select id="unit" aria-label="Unit"><option value="m">m</option><option value="ft">ft</option></select></span></label>
+      <label>Ceiling height (m) <input id="wallH" type="number" min="2.2" max="5" step="0.1"></label>
+      <label>Walls are drawn <select id="style"><option value="auto">Detect</option><option value="solid">Solid</option><option value="outlined">As two lines</option></select></label>
+      <label>Ink sensitivity <input id="bias" type="range" min="-90" max="90" step="5"></label>
+      <label>Thinnest wall <input id="minWall" type="range" min="0" max="30" step="1"></label>
+      <p>Changing the last three traces the image again and drops hand edits on this floor. Undo brings them back.</p></div></details>
+  </section>
+  <section id="studio" aria-label="Room studio"></section>
+</main>
+<input id="model" type="file" accept=".glb,.gltf,.obj,.stl" hidden>
+<script>/*LIBS*/</script>
+<script>{/*APP*/}</script>
+</body></html>
